@@ -64,7 +64,7 @@
     var box = $("#event-status");
     var text = $("#event-status-text");
     if (!box || !text) return;
-    var EVENT = { y: 2026, m: 12, d: 26, start: 16 * 60, end: 19 * 60 + 30 };
+    var EVENT = { y: 2026, m: 12, d: 26, start: 16 * 60, end: 19 * 60 };
 
     function limaNow() {
       var override = new URLSearchParams(window.location.search).get("now");
@@ -87,8 +87,7 @@
       else if (diff === 1) label = "Es mañana, a las 4:00 pm";
       else if (diff === 0 && now.mins < EVENT.start) label = "Hoy a las 4:00 pm";
       else if (diff === 0 && now.mins < EVENT.end) { label = "En vivo ahora"; live = true; }
-      else if (diff === 0) label = "Gracias por venir";
-      else label = "Ahora sigue el reto de 30 días";
+      else label = "Gracias por venir";
       setText(text, label);
       box.classList.toggle("is-live", live);
     }
@@ -205,7 +204,7 @@
         if (!ready) {
           octBox.innerHTML = '<div class="empty" style="margin:0;width:100%"><p>Copia los números de la etiqueta o prueba un ejemplo.</p></div>';
         } else if (!oct.length) {
-          octBox.innerHTML = '<div class="octagon-clear"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><span>Sin octógonos: no pasa los límites de la ley.</span></div>';
+          octBox.innerHTML = '<div class="octagon-clear"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><span>Sin octógonos. Pasó el examen de la ley.</span></div>';
         } else {
           octBox.innerHTML = oct.map(function (o) { return octagonHtml(o[0], o[1]); }).join("");
         }
@@ -434,20 +433,20 @@
   var GROUPS = {
     veg: {
       name: "verduras",
-      after: "La mitad del plato. Ensalada criolla, solterito o verduras salteadas: llenan, refrescan y casi no suben el azúcar.",
-      before: "En el plato de siempre casi no queda espacio para las verduras. Sírvelas primero y el resto se acomoda.",
+      after: "La mitad del plato. Ensalada criolla, solterito o verduras salteadas: llenan, refrescan y casi no mueven el azúcar.",
+      before: "En el plato de siempre las verduras están de adorno. Sírvelas primero y el resto se acomoda.",
       items: ["Tomate", "Lechuga", "Pepino", "Zanahoria", "Vainitas", "Brócoli", "Caigua", "Zapallo", "Beterraga", "Cebolla"]
     },
     pro: {
       name: "proteína",
-      after: "Un cuarto del plato, más o menos del tamaño de la palma de tu mano. Mejor sancochada, al horno o a la plancha.",
-      before: "La proteína de siempre está bien. Lo que cambia es cómo se cocina: menos fritura, más horno y plancha.",
+      after: "Un cuarto del plato, más o menos del tamaño de tu palma. Sancochada, al horno o a la plancha.",
+      before: "La proteína de siempre se queda. Lo que cambia es la sartén: menos fritura, más horno y plancha.",
       items: ["Pollo sin piel", "Pescado", "Huevo", "Lentejas", "Frejoles", "Pallares", "Corazón", "Queso fresco"]
     },
     carb: {
       name: "carbohidratos",
-      after: "Un cuarto del plato. Elige uno: arroz, papa o camote, no los tres juntos.",
-      before: "En el plato de siempre el arroz y la papa llenan más de la mitad. Con la mitad de esa porción se come igual de rico.",
+      after: "Un cuarto del plato. Elige uno: arroz, papa o camote. Los tres juntos ya es buffet.",
+      before: "En el plato de siempre el arroz y la papa se adueñan de más de la mitad. Con la mitad de esa porción se come igual de rico.",
       items: ["Arroz", "Papa", "Camote", "Yuca", "Choclo", "Quinua", "Fideos", "Pan integral"]
     }
   };
@@ -477,7 +476,7 @@
       svg.classList.add("has-focus");
       setText($("#plate-pct"), plate[focus] + "%");
       setText($("#plate-pct-label"), GROUPS[focus].name);
-      setText($("#plate-svg-title"), (state === "after" ? "El plato que nos cuida" : "El plato de siempre") +
+      setText($("#plate-svg-title"), (state === "after" ? "El plato que te cuida" : "El plato de siempre") +
         ": " + plate.veg + "% verduras, " + plate.pro + "% proteína y " + plate.carb + "% carbohidratos.");
 
       switches.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.plate === state ? "true" : "false"); });

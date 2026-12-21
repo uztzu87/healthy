@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agenda · Cocina, Sabor y Movimiento · 26 de diciembre</title>
-<meta name="description" content="Agenda de la tarde familiar de salud del sábado 26 de diciembre de 2026, de 4:00 a 7:30 pm.">
+<meta name="description" content="Agenda de la tarde de salud del sábado 26 de diciembre de 2026, de 4:00 a 7:00 pm.">
 <meta name="theme-color" content="#FBF4E8">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_PE">
 <meta property="og:title" content="Cocina, Sabor y Movimiento · Sábado 26 de diciembre">
-<meta property="og:description" content="Tarde familiar de salud de 4:00 a 7:30 pm. Chequeo, charla, lonche saludable, movimiento y el reto de 30 días. Entrada libre.">
+<meta property="og:description" content="Sábado 26 de diciembre, de 4:00 a 7:00 pm. Chequeo en privado, charla de mito o verdad, la mochila de 10 kg, bocaditos saludables y sorteo. Entrada libre.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/bricolage-grotesque@5.3.2/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5.3.1/400.css">
@@ -315,26 +315,49 @@
     padding: 1.1rem 1.2rem;
   }
   .finale .dates strong { display: block; font-family: var(--font-display); font-size: 1.5rem; line-height: 1.15; }
-  .teams {
+
+  /* Myth or truth */
+  .myths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; align-items: start; }
+  .myth { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
+  .myth[open] { border-color: var(--ink); }
+  .myth summary {
     display: flex;
-    flex-wrap: wrap;
-    gap: .45rem;
-    margin-top: 1.1rem;
-    padding: 0;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.05rem 1.15rem;
+    cursor: pointer;
     list-style: none;
+    border-radius: var(--radius);
   }
-  .teams li {
-    display: inline-flex;
-    align-items: center;
-    gap: .45rem;
-    background: #fff;
-    color: var(--ink);
-    border-radius: 999px;
-    padding: .3rem .8rem .3rem .45rem;
-    font-weight: 600;
-    font-size: .95rem;
+  .myth summary::-webkit-details-marker { display: none; }
+  .myth summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .myth-q { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; line-height: 1.25; flex: 1; }
+  .myth-icon {
+    flex: none;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--ink);
+    position: relative;
+    margin-top: -2px;
   }
-  .teams i { width: 14px; height: 14px; border-radius: 50%; display: block; }
+  .myth-icon::before, .myth-icon::after {
+    content: "";
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 12px; height: 2.5px;
+    background: var(--cream);
+    border-radius: 2px;
+    transform: translate(-50%, -50%);
+  }
+  .myth-icon::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform .2s ease; }
+  .myth[open] .myth-icon::after { transform: translate(-50%, -50%) rotate(0deg); }
+  @media (prefers-reduced-motion: reduce) { .myth-icon::after { transition: none; } }
+  .myth-a { padding: 0 1.15rem 1.15rem; }
+  .myth-a p { margin: .55rem 0 0; color: var(--ink-soft); }
+  .verdict { display: inline-block; font-weight: 800; font-size: .95rem; padding: .2rem .7rem; border-radius: 999px; }
+  .verdict--mito { background: #FCE9E6; color: #8E1E17; }
+  .verdict--verdad { background: #E6F2EA; color: #1C4D30; }
+  .verdict--casi { background: #FFF3D6; color: #6B4A00; }
   footer { padding-block: 1.6rem 2.6rem; color: var(--ink-soft); font-size: .95rem; text-align: center; }
   footer a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; display: inline-block; margin-top: .5rem; }
   @media print { footer a { display: none; } }
@@ -345,7 +368,7 @@
     .finale { grid-template-columns: 1fr; }
   }
   @media (max-width: 700px) {
-    .menu { grid-template-columns: 1fr; }
+    .menu, .myths { grid-template-columns: 1fr; }
   }
   @media (max-width: 640px) {
     body { font-size: 1rem; }
@@ -374,7 +397,7 @@
     .finale, .menu-note { background: #fff; color: var(--ink); border: 1px solid var(--line); }
     .finale p { color: var(--ink-soft); }
     .finale .dates { background: none; border: 1px solid var(--line); }
-    .teams li { border: 1px solid var(--line); }
+    .myth { break-inside: avoid; }
   }
 </style>
 </head>
@@ -385,7 +408,7 @@
 <header class="hero wrap">
   <p class="kicker"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Tarde de salud · Entrada libre</p>
   <h1>Cocina, Sabor y <span class="accent">Movimiento</span></h1>
-  <p class="lead">¿Tu propósito para el 2027 es cuidarte? Ven con tu familia y amigos: una tarde para aprender, comer rico y movernos juntos.</p>
+  <p class="lead">¿Uno de tus propósitos para el 2027 es cuidarte? Empieza el 26. Tres horas para aprender, comer rico y movernos, sin dietas ni sermones. Ven con quien quieras.</p>
 
   <div class="facts">
     <div class="fact">
@@ -394,11 +417,11 @@
     </div>
     <div class="fact">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
-      <div><strong>4:00 a 7:30 pm</strong><span>Empezamos en la tarde por el calor</span></div>
+      <div><strong>4:00 a 7:00 pm</strong><span>Arrancamos cuando el calor afloja</span></div>
     </div>
     <div class="fact">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-      <div><strong>Restaurante Hola Qué Tal</strong><span>Lonche y bebidas gratis</span></div>
+      <div><strong>Restaurante Hola Qué Tal</strong><span>Bocaditos y bebidas gratis</span></div>
     </div>
   </div>
 
@@ -409,96 +432,119 @@
   <section class="wrap" aria-labelledby="agenda-title">
     <div class="section-head">
       <h2 id="agenda-title">La agenda de la tarde</h2>
-      <p>Tres horas y media para aprender, comer rico y movernos juntos. Entre bloque y bloque hacemos una pausa activa de 2 minutos para no quedarnos sentados.</p>
+      <p>Tres horas, siete momentos y ni un minuto de sermón.</p>
     </div>
 
     <ol class="agenda" id="agenda">
-      <li class="item tone-salud" data-start="16:00" data-end="16:40">
-        <div class="time">4:00 pm<small>hasta 4:40</small></div>
+      <li class="item tone-salud" data-start="16:00" data-end="16:30">
+        <div class="time">4:00 pm<small>hasta 4:30</small></div>
         <div class="card">
           <span class="now-badge">Ahora</span>
-          <h3>Llegada y chequeo de salud</h3>
-          <p>Medimos glucosa y peso en un espacio privado, por turnos. Mientras tanto, agua fresca y palitos de verdura.</p>
-          <div class="meta"><span class="chip">Organización y enfermería</span></div>
+          <h3>Llegada y chequeo en privado</h3>
+          <p>Te medimos glucosa y peso por turnos, en un espacio aparte. Tus números son solo tuyos. Mientras esperas, agua fresca.</p>
+          <div class="meta"><span class="chip">Enfermería</span></div>
         </div>
       </li>
 
-      <li class="item tone-familia" data-start="16:40" data-end="16:50">
-        <div class="time">4:40 pm<small>hasta 4:50</small></div>
+      <li class="item tone-familia" data-start="16:30" data-end="16:40">
+        <div class="time">4:30 pm<small>hasta 4:40</small></div>
         <div class="card">
           <span class="now-badge">Ahora</span>
-          <h3>Bienvenida</h3>
-          <p>Por qué nos reunimos: queremos tenerte muchos años. Te presentamos a la nutricionista y a la fisioterapeuta.</p>
+          <h3>Bienvenida y QR de dudas</h3>
+          <p>Escanea el QR y deja esa duda o ese mito que siempre quisiste preguntar. Sin nombre: nadie sabrá que fuiste tú.</p>
           <div class="meta"><span class="chip">Organización</span></div>
         </div>
       </li>
 
-      <li class="item tone-aprender" data-start="16:50" data-end="17:35">
-        <div class="time">4:50 pm<small>hasta 5:35</small></div>
+      <li class="item tone-aprender" data-start="16:40" data-end="17:25">
+        <div class="time">4:40 pm<small>hasta 5:25</small></div>
         <div class="card">
           <span class="now-badge">Ahora</span>
           <h3>El plato peruano que nos cuida</h3>
-          <p>Charla con demostraciones: el azúcar de una bebida, la jarra de aceite al lado de 3 cucharadas y la sal escondida en cubitos y embutidos.</p>
+          <p>Charla con la nutricionista y preguntas de sí o no para todo el público. Nadie suma puntos: solo salimos sabiendo más.</p>
           <div class="meta"><span class="chip">Nutricionista · 45 min</span></div>
         </div>
       </li>
 
-      <li class="item tone-comer" data-start="17:35" data-end="18:05">
-        <div class="time">5:35 pm<small>hasta 6:05</small></div>
+      <li class="item tone-moverse" data-start="17:25" data-end="18:00">
+        <div class="time">5:25 pm<small>hasta 6:00</small></div>
         <div class="card">
           <span class="now-badge">Ahora</span>
-          <h3>Lonche saludable</h3>
-          <p>Anticuchos, causitas, el bocadito de la tía y bebidas sin azúcar.</p>
-          <div class="meta"><span class="chip">Nuestra chef de casa</span></div>
+          <h3>La mochila de 10 kg</h3>
+          <p>Una dinámica con la fisioterapeuta para sentir lo que pesan unos kilos de más, y lo bien que se siente soltarlos. Nadie hace lo que le duela. Si tienes una enfermedad del corazón, la vives desde la primera fila, sin cargar.</p>
+          <div class="meta"><span class="chip">Fisioterapeuta · 35 min</span></div>
         </div>
       </li>
 
-      <li class="item tone-moverse" data-start="18:05" data-end="18:50">
-        <div class="time">6:05 pm<small>hasta 6:50</small></div>
+      <li class="item tone-comer" data-start="18:00" data-end="18:30">
+        <div class="time">6:00 pm<small>hasta 6:30</small></div>
         <div class="card">
           <span class="now-badge">Ahora</span>
-          <h3>Muévete en familia</h3>
-          <p>A la hora más fresca: caminata suave para bajar el lonche, rutina de 10 minutos para casa y baile de cierre.</p>
-          <div class="meta"><span class="chip">Fisioterapeuta · 45 min</span></div>
+          <h3>Bocaditos</h3>
+          <p>Anticuchos, causitas y más, con poca sal, poco aceite y bebidas sin azúcar. La prueba de que lo sano también se repite.</p>
+          <div class="meta"><span class="chip">Cocina de la casa</span></div>
         </div>
       </li>
 
-      <li class="item tone-sorteo" data-start="18:50" data-end="19:05">
-        <div class="time">6:50 pm<small>hasta 7:05</small></div>
-        <div class="card">
-          <span class="now-badge">Ahora</span>
-          <h3>Sorteo de equipos del reto de 30 días</h3>
-          <p>Cada persona saca una cinta de color: ese es su equipo para el reto. Te contamos las reglas.</p>
-          <div class="meta"><span class="chip">Organización</span></div>
-        </div>
-      </li>
-
-      <li class="item tone-sorteo" data-start="19:05" data-end="19:15">
-        <div class="time">7:05 pm<small>hasta 7:15</small></div>
+      <li class="item tone-sorteo" data-start="18:30" data-end="18:45">
+        <div class="time">6:30 pm<small>hasta 6:45</small></div>
         <div class="card">
           <span class="now-badge">Ahora</span>
           <h3>Sorteo de productos y cucharitas</h3>
-          <p>Sorteo de productos saludables y una cucharita medidora para cada familia: lentejas para la plata, cucharita para la salud.</p>
+          <p>Sorteamos productos saludables y cada hogar se lleva una cucharita medidora. Lentejas para la plata, cucharita para la salud.</p>
           <div class="meta"><span class="chip">Organización</span></div>
         </div>
       </li>
 
-      <li class="item tone-familia" data-start="19:15" data-end="19:30">
-        <div class="time">7:15 pm<small>hasta 7:30</small></div>
+      <li class="item tone-aprender" data-start="18:45" data-end="19:00">
+        <div class="time">6:45 pm<small>hasta 7:00</small></div>
         <div class="card">
           <span class="now-badge">Ahora</span>
-          <h3>Cierre y foto familiar</h3>
-          <p>Aplauso a nuestra chef de casa y un compromiso de cada uno.</p>
-          <div class="meta"><span class="chip">Todos</span></div>
+          <h3>Mitos del QR y cierre</h3>
+          <p>La nutricionista responde las dudas y los mitos que dejaron en el QR. A las 7:00 pm, a casa con la cucharita.</p>
+          <div class="meta"><span class="chip">Nutricionista</span></div>
         </div>
       </li>
     </ol>
   </section>
 
+  <section class="wrap" aria-labelledby="mitos-title">
+    <div class="section-head">
+      <h2 id="mitos-title">¿Mito o verdad?</h2>
+      <p>Las preguntas de la charla. Piensa tu respuesta y recién ahí toca para ver la verdad.</p>
+    </div>
+    <div class="myths">
+      <details class="myth">
+        <summary><span class="myth-q">Si me siento bien, mis medicinas están funcionando.</span><span class="myth-icon" aria-hidden="true"></span></summary>
+        <div class="myth-a"><span class="verdict verdict--mito">Mito</span><p>Sentirse bien no basta. Lo confirman los controles: la hemoglobina glicosilada, la presión y el peso. Y las medicinas nunca se dejan sin hablarlo con el médico.</p></div>
+      </details>
+      <details class="myth">
+        <summary><span class="myth-q">Caminar 10 a 15 minutos después de comer ayuda a bajar el azúcar.</span><span class="myth-icon" aria-hidden="true"></span></summary>
+        <div class="myth-a"><span class="verdict verdict--verdad">Verdad</span><p>Mientras caminas, los músculos usan el azúcar de la comida. Una vuelta corta después del almuerzo o la cena ya cuenta.</p></div>
+      </details>
+      <details class="myth">
+        <summary><span class="myth-q">El aceite de oliva no sirve para cocinar.</span><span class="myth-icon" aria-hidden="true"></span></summary>
+        <div class="myth-a"><span class="verdict verdict--mito">Mito</span><p>Sirve para saltear, hornear y cocinar en casa. Eso sí, también va medido: por cucharada, no por chorro.</p></div>
+      </details>
+      <details class="myth">
+        <summary><span class="myth-q">La diabetes se puede curar.</span><span class="myth-icon" aria-hidden="true"></span></summary>
+        <div class="myth-a"><span class="verdict verdict--casi">Todavía no</span><p>Hoy no tiene cura. Pero en algunas personas la diabetes tipo 2 puede entrar en remisión bajando bastante de peso y cambiando hábitos. Aun así, los controles siguen.</p></div>
+      </details>
+      <details class="myth">
+        <summary><span class="myth-q">Las personas con diabetes no pueden comer fruta.</span><span class="myth-icon" aria-hidden="true"></span></summary>
+        <div class="myth-a"><span class="verdict verdict--mito">Mito</span><p>Sí pueden, en porciones medidas. La fruta entera trae fibra, agua y vitaminas.</p></div>
+      </details>
+      <details class="myth">
+        <summary><span class="myth-q">Un jugo es igual de bueno que la fruta entera.</span><span class="myth-icon" aria-hidden="true"></span></summary>
+        <div class="myth-a"><span class="verdict verdict--mito">Mito</span><p>Al licuarla, la fruta pierde la fibra y el azúcar se concentra. Mejor entera, a mordiscos.</p></div>
+      </details>
+    </div>
+  </section>
+
   <section class="wrap" aria-labelledby="menu-title">
     <div class="section-head">
       <h2 id="menu-title">Qué vamos a comer y tomar</h2>
-      <p>Todo gratis, con poca sal, poco aceite y sin azúcar añadida. Igual de rico.</p>
+      <p>Todo gratis, con poca sal, poco aceite y cero azúcar añadida. Spoiler: igual de rico.</p>
     </div>
     <div class="menu">
       <div class="panel">
@@ -512,8 +558,8 @@
           <li><div><b>Brochetas de fruta</b><span>Fresa, piña, aguaymanto y melón</span></div></li>
           <li><div><b>Fruta picada</b><span>Papaya, piña y mandarina</span></div></li>
           <li><div><b>Mousse de maracuyá</b><span>Con yogur griego y stevia</span></div></li>
-          <li><div><b>Chocolate oscuro 70%</b><span>En trocitos, después de movernos</span></div></li>
-          <li><div><b>El bocadito de la tía</b><span>Sorpresa de la casa</span></div></li>
+          <li><div><b>Chocolate oscuro 70%</b><span>En trocitos</span></div></li>
+          <li><div><b>Bocadito sorpresa</b><span>Lo decide la cocina</span></div></li>
         </ul>
       </div>
       <div class="panel panel--drinks">
@@ -526,7 +572,7 @@
           <li><div><b>Agua fresca</b><span>Toda la tarde</span></div></li>
         </ul>
       </div>
-      <p class="menu-note">Esta tarde no hay gaseosas ni alcohol.</p>
+      <p class="menu-note">Esta tarde no hay gaseosas ni alcohol. Y no se van a extrañar.</p>
     </div>
   </section>
 
@@ -537,11 +583,11 @@
     <div class="bring">
       <div>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17.5c0-1.5 1-2.5 2.5-2.5H9l2-4 3 1.5 3.5 1c2 .6 3.5 2 3.5 4v1.5H3z"/><path d="M3 19.5h18"/></svg>
-        <strong>Ropa cómoda y zapatillas</strong><span>Vamos a movernos y a bailar</span>
+        <strong>Ropa cómoda y zapatillas</strong><span>Hay una mochila esperándote</span>
       </div>
       <div>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
-        <strong>Gorra y bloqueador</strong><span>A las 4 todavía hay sol</span>
+        <strong>Gorra y bloqueador</strong><span>A las 4 el sol todavía pega</span>
       </div>
       <div>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5h6M10 2.5v3l-2 2.5v12a1.5 1.5 0 0 0 1.5 1.5h5a1.5 1.5 0 0 0 1.5-1.5V8l-2-2.5v-3"/><path d="M8 12.5h8"/></svg>
@@ -549,40 +595,34 @@
       </div>
       <div>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-8-4.8-8-10.5a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 10.5-8 10.5z"/></svg>
-        <strong>Muchas ganas</strong><span>De aprender, probar y moverte</span>
+        <strong>Una duda para el QR</strong><span>La que nunca te atreviste a preguntar</span>
       </div>
     </div>
     <p class="note">No hace falta venir en ayunas. Si tomas medicinas para el azúcar, sigue tu horario de siempre.</p>
     <p class="note">La fisioterapeuta adapta cada ejercicio: nadie hace lo que le duela, y quien lo necesite participa sentado.</p>
   </section>
 
-  <section class="wrap" aria-labelledby="reto-title">
+  <section class="wrap" aria-labelledby="rsvp-title">
     <div class="finale">
       <div>
-        <h2 id="reto-title">Y después, el reto de 30 días</h2>
-        <p>Al final de la tarde sorteamos cuatro equipos. Desde casa suman puntos con días sin gaseosa, caminatas y comida casera con poca sal. Los puntos son por equipo, nunca por persona ni por kilos.</p>
-        <ul class="teams">
-          <li><i style="background: var(--rocoto)"></i>Rocoto</li>
-          <li><i style="background: var(--aji)"></i>Ají amarillo</li>
-          <li><i style="background: var(--culantro)"></i>Culantro</li>
-          <li><i style="background: var(--morado)"></i>Maíz morado</li>
-        </ul>
+        <h2 id="rsvp-title">Separa tu lugar</h2>
+        <p>Confirma por WhatsApp antes del 23 de diciembre y cuéntanos si tienes alguna alergia o algo que no puedas comer. Así la cocina te espera con algo rico para ti.</p>
       </div>
       <div class="dates">
-        <strong>27 de diciembre al 25 de enero</strong>
-        <p>Confirma tu asistencia por WhatsApp antes del 23 de diciembre y cuéntanos si tienes alguna alergia o algo que no puedas comer.</p>
+        <strong>Sábado 26 de diciembre</strong>
+        <p>4:00 a 7:00 pm en el Restaurante Hola Qué Tal. Entrada libre.</p>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="wrap">Queremos tenerte muchos años. Nos vemos el 26.<br><a href="/">Herramientas para cuidarte: lector de etiquetas, IMC, plato y calorías</a></footer>
+<footer class="wrap">Nos vemos el 26. Trae hambre y una duda.<br><a href="/">Herramientas para cuidarte: lector de etiquetas, IMC, plato y calorías</a></footer>
 
 <script>
 (function () {
   "use strict";
 
-  var EVENT = { y: 2026, m: 12, d: 26, start: 16 * 60, end: 19 * 60 + 30 };
+  var EVENT = { y: 2026, m: 12, d: 26, start: 16 * 60, end: 19 * 60 };
   var statusEl = document.getElementById("status");
   var statusText = document.getElementById("status-text");
   var items = Array.prototype.slice.call(document.querySelectorAll("#agenda .item"));
@@ -653,14 +693,25 @@
       });
       setStatus(current ? "En vivo: " + current.querySelector("h3").textContent : "En vivo", true);
     } else if (diff === 0) {
-      setStatus("Gracias por venir. Ahora sigue el reto de 30 días", false);
+      setStatus("Gracias por venir", false);
     } else {
-      setStatus("Ahora sigue el reto de 30 días", false);
+      setStatus("Gracias por venir", false);
     }
   }
 
   render();
   window.setInterval(render, 30000);
+
+  // Printed agendas show every answer; the screen keeps the ones the reader opened.
+  var myths = Array.prototype.slice.call(document.querySelectorAll(".myth"));
+  var openBeforePrint = [];
+  window.addEventListener("beforeprint", function () {
+    openBeforePrint = myths.map(function (d) { return d.open; });
+    myths.forEach(function (d) { d.open = true; });
+  });
+  window.addEventListener("afterprint", function () {
+    myths.forEach(function (d, i) { d.open = !!openBeforePrint[i]; });
+  });
   // Phones pause timers in background tabs: refresh as soon as the page is visible again.
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState === "visible") render();
