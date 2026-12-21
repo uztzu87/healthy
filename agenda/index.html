@@ -4,719 +4,234 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agenda · Cocina, Sabor y Movimiento · 26 de diciembre</title>
-<meta name="description" content="Agenda de la tarde de salud del sábado 26 de diciembre de 2026, de 4:00 a 7:00 pm.">
-<meta name="theme-color" content="#FBF4E8">
+<meta name="description" content="Agenda del taller de salud del sábado 26 de diciembre de 2026, de 3:30 a 7:00 pm. Entrada libre.">
+<meta name="theme-color" content="#F3EFE7">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_PE">
 <meta property="og:title" content="Cocina, Sabor y Movimiento · Sábado 26 de diciembre">
-<meta property="og:description" content="Sábado 26 de diciembre, de 4:00 a 7:00 pm. Chequeo en privado, charla de mito o verdad, la mochila de 10 kg, bocaditos saludables y sorteo. Entrada libre.">
+<meta property="og:description" content="Sábado 26 de diciembre, de 3:30 a 7:00 pm. Chequeo de salud en privado, quiz en el celular, charla con nutricionista, movimiento con fisioterapeuta, lonche saludable y regalos. Entrada libre.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/bricolage-grotesque@5.3.2/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/fraunces@5.3.2/opsz.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5.3.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5.3.1/500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5.3.1/600.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5.3.1/700.css">
-<style>
-  :root {
-    --cream: #FBF4E8;
-    --paper: #FFFDF8;
-    --ink: #2B1B12;
-    --ink-soft: #5E4A3C;
-    --line: #E7DAC6;
-    --rocoto: #C8322A;
-    --aji: #EFAE12;
-    --culantro: #2E7A4C;
-    --morado: #5A2A6B;
-    --oro: #B98A1F;
-    --radius: 18px;
-    --font-display: "Bricolage Grotesque Variable", "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-    --font-body: "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  }
-
-  *, *::before, *::after { box-sizing: border-box; }
-
-  html { -webkit-text-size-adjust: 100%; }
-
-  body {
-    margin: 0;
-    background: var(--cream);
-    color: var(--ink);
-    font-family: var(--font-body);
-    font-size: 1.0625rem;
-    line-height: 1.55;
-    overflow-wrap: break-word;
-  }
-
-  .stripe {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    height: 10px;
-  }
-  .stripe span:nth-child(1) { background: var(--rocoto); }
-  .stripe span:nth-child(2) { background: var(--aji); }
-  .stripe span:nth-child(3) { background: var(--culantro); }
-  .stripe span:nth-child(4) { background: var(--morado); }
-
-  .wrap {
-    width: min(1080px, 100%);
-    margin-inline: auto;
-    padding-inline: clamp(1.1rem, 4vw, 2.5rem);
-  }
-
-  h1, h2, h3 {
-    font-family: var(--font-display);
-    line-height: 1.05;
-    margin: 0;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-  }
-
-  /* Header */
-  .hero { padding-block: clamp(2.2rem, 6vw, 4.5rem) clamp(1.8rem, 4vw, 3rem); }
-  .kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: .6rem;
-    font-weight: 600;
-    color: var(--ink-soft);
-    margin: 0 0 1rem;
-  }
-  .dots { display: inline-flex; gap: 5px; }
-  .dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
-  .dots i:nth-child(1) { background: var(--rocoto); }
-  .dots i:nth-child(2) { background: var(--aji); }
-  .dots i:nth-child(3) { background: var(--culantro); }
-  .dots i:nth-child(4) { background: var(--morado); }
-
-  .hero h1 {
-    font-size: clamp(2.6rem, 9vw, 5.6rem);
-    max-width: 12ch;
-  }
-  .hero h1 .accent { color: var(--rocoto); }
-  .lead {
-    font-size: clamp(1.1rem, 2.4vw, 1.35rem);
-    color: var(--ink-soft);
-    max-width: 42ch;
-    margin: 1.1rem 0 0;
-  }
-
-  .facts {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: .75rem;
-    margin-top: clamp(1.6rem, 4vw, 2.4rem);
-  }
-  .fact {
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 1rem 1.1rem;
-    display: flex;
-    gap: .8rem;
-    align-items: flex-start;
-  }
-  .fact svg { flex: none; width: 26px; height: 26px; color: var(--rocoto); margin-top: 2px; }
-  .fact strong { display: block; font-size: 1.08rem; }
-  .fact span { color: var(--ink-soft); font-size: .95rem; }
-
-  .status {
-    margin-top: 1rem;
-    display: inline-flex;
-    align-items: center;
-    gap: .6rem;
-    background: var(--ink);
-    color: var(--cream);
-    border-radius: 999px;
-    padding: .55rem 1.05rem .55rem .8rem;
-    font-weight: 600;
-  }
-  .status .pulse {
-    width: 10px; height: 10px; border-radius: 50%;
-    background: var(--aji);
-    flex: none;
-  }
-  .status.is-live .pulse { background: #3BD16F; }
-  @media (prefers-reduced-motion: no-preference) {
-    .status.is-live .pulse { animation: pulse 1.6s ease-in-out infinite; }
-    @keyframes pulse { 50% { opacity: .35; } }
-  }
-
-  section { padding-block: clamp(2rem, 5vw, 3.5rem); }
-  .section-head { margin-bottom: 1.4rem; }
-  .section-head h2 { font-size: clamp(1.8rem, 4.5vw, 2.6rem); }
-  .section-head p { margin: .5rem 0 0; color: var(--ink-soft); max-width: 60ch; }
-
-  /* Agenda */
-  .agenda { list-style: none; margin: 0; padding: 0; display: grid; gap: .85rem; }
-  .item {
-    display: grid;
-    grid-template-columns: 8.5rem minmax(0, 1fr);
-    gap: 1rem;
-    align-items: stretch;
-  }
-  .time {
-    padding-top: 1.05rem;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 1.2rem;
-    line-height: 1.2;
-  }
-  .time small {
-    display: block;
-    font-family: var(--font-body);
-    font-weight: 600;
-    font-size: .9rem;
-    color: var(--ink-soft);
-    margin-top: .15rem;
-  }
-  .card {
-    position: relative;
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 1.05rem 1.2rem 1.15rem 1.4rem;
-    overflow: hidden;
-  }
-  .card::before {
-    content: "";
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: 6px;
-    background: var(--tone, var(--ink));
-  }
-  .card h3 { font-size: clamp(1.25rem, 2.6vw, 1.5rem); line-height: 1.15; }
-  .card p { margin: .45rem 0 0; color: var(--ink-soft); }
-  .meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .4rem;
-    margin-top: .75rem;
-  }
-  .chip {
-    display: inline-flex;
-    align-items: center;
-    font-size: .88rem;
-    font-weight: 600;
-    padding: .25rem .65rem;
-    border-radius: 999px;
-    background: var(--cream);
-    border: 1px solid var(--line);
-    color: var(--ink);
-  }
-  .now-badge {
-    display: none;
-    position: absolute;
-    top: .9rem;
-    right: 1rem;
-    background: var(--rocoto);
-    color: #fff;
-    font-weight: 700;
-    font-size: .85rem;
-    padding: .2rem .65rem;
-    border-radius: 999px;
-  }
-
-  .tone-salud    { --tone: var(--culantro); }
-  .tone-familia  { --tone: var(--rocoto); }
-  .tone-aprender { --tone: var(--morado); }
-  .tone-comer    { --tone: var(--aji); }
-  .tone-moverse  { --tone: var(--culantro); }
-  .tone-sorteo   { --tone: var(--oro); }
-
-  .item.is-now .card {
-    border: 2px solid var(--ink);
-    box-shadow: 0 10px 28px -14px rgba(43, 27, 18, .45);
-  }
-  .item.is-now .now-badge { display: inline-block; }
-  .item.is-now .card h3 { padding-right: 4.5rem; }
-  .item.is-past .time,
-  .item.is-past .card h3 { color: var(--ink-soft); }
-  .item.is-past .card { background: transparent; }
-  .item.is-past .card::before { background: var(--line); }
-  .item.is-past .chip { background: transparent; }
-
-  /* Menu */
-  .menu {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem;
-  }
-  .panel {
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: clamp(1.2rem, 3vw, 1.8rem);
-  }
-  .panel h3 { font-size: clamp(1.35rem, 3vw, 1.65rem); }
-  .panel h3 + .list { margin-top: .9rem; }
-  .list { list-style: none; margin: 0; padding: 0; }
-  .list li {
-    display: grid;
-    grid-template-columns: 1.6rem minmax(0, 1fr);
-    gap: .25rem;
-    padding: .7rem 0;
-    border-top: 1px solid var(--line);
-  }
-  .list li:first-child { border-top: 0; padding-top: 0; }
-  .list li::before {
-    content: "";
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    margin-top: .5rem;
-    background: var(--dot, var(--rocoto));
-  }
-  .list b { font-weight: 700; }
-  .list span { display: block; color: var(--ink-soft); font-size: .95rem; }
-  .panel--drinks { --dot: var(--culantro); }
-  .menu-note {
-    grid-column: 1 / -1;
-    margin: 0;
-    background: var(--ink);
-    color: var(--cream);
-    border-radius: var(--radius);
-    padding: 1rem 1.2rem;
-    font-weight: 600;
-  }
-
-  /* Bring */
-  .bring {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: .75rem;
-  }
-  .bring div {
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 1.1rem;
-  }
-  .bring svg { width: 30px; height: 30px; color: var(--culantro); }
-  .bring strong { display: block; margin-top: .55rem; font-size: 1.05rem; }
-  .bring span { color: var(--ink-soft); font-size: .95rem; }
-  .note { margin: 1rem 0 0; color: var(--ink-soft); }
-  .note + .note { margin-top: .4rem; }
-
-  /* Finale */
-  .finale {
-    background: var(--culantro);
-    color: #fff;
-    border-radius: calc(var(--radius) + 6px);
-    padding: clamp(1.5rem, 4vw, 2.6rem);
-    display: grid;
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-    gap: 1.5rem;
-    align-items: center;
-  }
-  .finale h2 { font-size: clamp(1.8rem, 4.5vw, 2.6rem); }
-  .finale p { margin: .6rem 0 0; color: #F1F8F3; }
-  .finale .dates {
-    background: rgba(0, 0, 0, .18);
-    border-radius: var(--radius);
-    padding: 1.1rem 1.2rem;
-  }
-  .finale .dates strong { display: block; font-family: var(--font-display); font-size: 1.5rem; line-height: 1.15; }
-
-  /* Myth or truth */
-  .myths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; align-items: start; }
-  .myth { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
-  .myth[open] { border-color: var(--ink); }
-  .myth summary {
-    display: flex;
-    align-items: flex-start;
-    gap: 1rem;
-    padding: 1.05rem 1.15rem;
-    cursor: pointer;
-    list-style: none;
-    border-radius: var(--radius);
-  }
-  .myth summary::-webkit-details-marker { display: none; }
-  .myth summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-  .myth-q { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; line-height: 1.25; flex: 1; }
-  .myth-icon {
-    flex: none;
-    width: 32px; height: 32px;
-    border-radius: 50%;
-    background: var(--ink);
-    position: relative;
-    margin-top: -2px;
-  }
-  .myth-icon::before, .myth-icon::after {
-    content: "";
-    position: absolute;
-    left: 50%; top: 50%;
-    width: 12px; height: 2.5px;
-    background: var(--cream);
-    border-radius: 2px;
-    transform: translate(-50%, -50%);
-  }
-  .myth-icon::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform .2s ease; }
-  .myth[open] .myth-icon::after { transform: translate(-50%, -50%) rotate(0deg); }
-  @media (prefers-reduced-motion: reduce) { .myth-icon::after { transition: none; } }
-  .myth-a { padding: 0 1.15rem 1.15rem; }
-  .myth-a p { margin: .55rem 0 0; color: var(--ink-soft); }
-  .verdict { display: inline-block; font-weight: 800; font-size: .95rem; padding: .2rem .7rem; border-radius: 999px; }
-  .verdict--mito { background: #FCE9E6; color: #8E1E17; }
-  .verdict--verdad { background: #E6F2EA; color: #1C4D30; }
-  .verdict--casi { background: #FFF3D6; color: #6B4A00; }
-  footer { padding-block: 1.6rem 2.6rem; color: var(--ink-soft); font-size: .95rem; text-align: center; }
-  footer a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; display: inline-block; margin-top: .5rem; }
-  @media print { footer a { display: none; } }
-
-  /* Responsive */
-  @media (max-width: 900px) {
-    .bring { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .finale { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 700px) {
-    .menu, .myths { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 640px) {
-    body { font-size: 1rem; }
-    .facts { grid-template-columns: 1fr; }
-    .item { grid-template-columns: 1fr; gap: .35rem; }
-    .time { padding-top: 0; display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; }
-    .time small { margin-top: 0; }
-    .card { padding: 1rem 1rem 1.05rem 1.25rem; }
-  }
-  @media (max-width: 380px) {
-    .bring { grid-template-columns: 1fr; }
-  }
-
-  /* Print */
-  @media print {
-    body { background: #fff; font-size: 11pt; }
-    .status, .stripe { display: none; }
-    section { padding-block: 1rem; }
-    .item, .panel, .bring div, .finale { break-inside: avoid; }
-    .item.is-past .time,
-    .item.is-past .card h3 { color: var(--ink); }
-    .item.is-past .card::before { background: var(--tone, var(--ink)); }
-    .item.is-now .card { border: 1px solid var(--line); box-shadow: none; }
-    .item.is-now .now-badge { display: none; }
-    .item.is-now .card h3 { padding-right: 0; }
-    .finale, .menu-note { background: #fff; color: var(--ink); border: 1px solid var(--line); }
-    .finale p { color: var(--ink-soft); }
-    .finale .dates { background: none; border: 1px solid var(--line); }
-    .myth { break-inside: avoid; }
-  }
-</style>
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/agenda.css">
+<script src="/assets/agenda.js" defer></script>
 </head>
 <body>
 
-<div class="stripe" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<a class="skip" href="#agenda-title">Ir a la agenda</a>
 
-<header class="hero wrap">
-  <p class="kicker"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Tarde de salud · Entrada libre</p>
-  <h1>Cocina, Sabor y <span class="accent">Movimiento</span></h1>
-  <p class="lead">¿Uno de tus propósitos para el 2027 es cuidarte? Empieza el 26. Tres horas para aprender, comer rico y movernos, sin dietas ni sermones. Ven con quien quieras.</p>
-
-  <div class="facts">
-    <div class="fact">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>
-      <div><strong>Sábado 26 de diciembre</strong><span>2026</span></div>
-    </div>
-    <div class="fact">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
-      <div><strong>4:00 a 7:00 pm</strong><span>Arrancamos cuando el calor afloja</span></div>
-    </div>
-    <div class="fact">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-      <div><strong>Restaurante Hola Qué Tal</strong><span>Bocaditos y bebidas gratis</span></div>
-    </div>
+<aside class="announce" aria-label="Herramientas para cuidarte">
+  <div class="wrap announce-inner">
+    <p>Lector de etiquetas, IMC, plato y calorías<span class="hide-sm">: herramientas gratis para cuidarte</span></p>
+    <a href="/">Probarlas</a>
   </div>
+</aside>
 
-  <p class="status" id="status" role="status" aria-live="polite"><span class="pulse" aria-hidden="true"></span><span id="status-text">Sábado 26 de diciembre, 4:00 pm</span></p>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="/" aria-label="Cocina, Sabor y Movimiento, inicio"><span>Cocina, Sabor</span> <span>y Movimiento</span></a>
+    <nav class="site-nav" aria-label="Principal">
+      <a href="/#herramientas">Herramientas</a>
+      <a href="/#taller">El taller</a>
+      <a class="btn btn--sm" href="/agenda/" aria-current="page">Agenda</a>
+    </nav>
+  </div>
 </header>
 
 <main>
-  <section class="wrap" aria-labelledby="agenda-title">
-    <div class="section-head">
-      <h2 id="agenda-title">La agenda de la tarde</h2>
-      <p>Tres horas, siete momentos y ni un minuto de sermón.</p>
-    </div>
+  <section class="ag-hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <p class="eyebrow">Taller gratis · Entrada libre</p>
+      <h1 class="display" id="hero-title">Cocina, Sabor y <span class="accent">Movimiento</span></h1>
+      <p class="lead">¿Uno de tus propósitos para el 2027 es cuidarte? Empieza el 26. Una tarde para aprender, comer rico y movernos, sin dietas ni sermones. Ven con quien quieras.</p>
 
-    <ol class="agenda" id="agenda">
-      <li class="item tone-salud" data-start="16:00" data-end="16:30">
-        <div class="time">4:00 pm<small>hasta 4:30</small></div>
-        <div class="card">
-          <span class="now-badge">Ahora</span>
-          <h3>Llegada y chequeo en privado</h3>
-          <p>Te medimos glucosa y peso por turnos, en un espacio aparte. Tus números son solo tuyos. Mientras esperas, agua fresca.</p>
-          <div class="meta"><span class="chip">Enfermería</span></div>
+      <dl class="facts">
+        <div class="fact">
+          <dt>Cuándo</dt>
+          <dd>Sábado 26 de diciembre</dd>
         </div>
-      </li>
-
-      <li class="item tone-familia" data-start="16:30" data-end="16:40">
-        <div class="time">4:30 pm<small>hasta 4:40</small></div>
-        <div class="card">
-          <span class="now-badge">Ahora</span>
-          <h3>Bienvenida y QR de dudas</h3>
-          <p>Escanea el QR y deja esa duda o ese mito que siempre quisiste preguntar. Sin nombre: nadie sabrá que fuiste tú.</p>
-          <div class="meta"><span class="chip">Organización</span></div>
+        <div class="fact">
+          <dt>Hora</dt>
+          <dd>3:30 a 7:00 pm</dd>
         </div>
-      </li>
-
-      <li class="item tone-aprender" data-start="16:40" data-end="17:25">
-        <div class="time">4:40 pm<small>hasta 5:25</small></div>
-        <div class="card">
-          <span class="now-badge">Ahora</span>
-          <h3>El plato peruano que nos cuida</h3>
-          <p>Charla con la nutricionista y preguntas de sí o no para todo el público. Nadie suma puntos: solo salimos sabiendo más.</p>
-          <div class="meta"><span class="chip">Nutricionista · 45 min</span></div>
+        <div class="fact">
+          <dt>Dónde</dt>
+          <dd>Restaurante Hola Qué Tal</dd>
         </div>
-      </li>
+      </dl>
 
-      <li class="item tone-moverse" data-start="17:25" data-end="18:00">
-        <div class="time">5:25 pm<small>hasta 6:00</small></div>
-        <div class="card">
-          <span class="now-badge">Ahora</span>
-          <h3>La mochila de 10 kg</h3>
-          <p>Una dinámica con la fisioterapeuta para sentir lo que pesan unos kilos de más, y lo bien que se siente soltarlos. Nadie hace lo que le duela. Si tienes una enfermedad del corazón, la vives desde la primera fila, sin cargar.</p>
-          <div class="meta"><span class="chip">Fisioterapeuta · 35 min</span></div>
-        </div>
-      </li>
-
-      <li class="item tone-comer" data-start="18:00" data-end="18:30">
-        <div class="time">6:00 pm<small>hasta 6:30</small></div>
-        <div class="card">
-          <span class="now-badge">Ahora</span>
-          <h3>Bocaditos</h3>
-          <p>Anticuchos, causitas y más, con poca sal, poco aceite y bebidas sin azúcar. La prueba de que lo sano también se repite.</p>
-          <div class="meta"><span class="chip">Cocina de la casa</span></div>
-        </div>
-      </li>
-
-      <li class="item tone-sorteo" data-start="18:30" data-end="18:45">
-        <div class="time">6:30 pm<small>hasta 6:45</small></div>
-        <div class="card">
-          <span class="now-badge">Ahora</span>
-          <h3>Sorteo de productos y cucharitas</h3>
-          <p>Sorteamos productos saludables y cada hogar se lleva una cucharita medidora. Lentejas para la plata, cucharita para la salud.</p>
-          <div class="meta"><span class="chip">Organización</span></div>
-        </div>
-      </li>
-
-      <li class="item tone-aprender" data-start="18:45" data-end="19:00">
-        <div class="time">6:45 pm<small>hasta 7:00</small></div>
-        <div class="card">
-          <span class="now-badge">Ahora</span>
-          <h3>Mitos del QR y cierre</h3>
-          <p>La nutricionista responde las dudas y los mitos que dejaron en el QR. A las 7:00 pm, a casa con la cucharita.</p>
-          <div class="meta"><span class="chip">Nutricionista</span></div>
-        </div>
-      </li>
-    </ol>
-  </section>
-
-  <section class="wrap" aria-labelledby="mitos-title">
-    <div class="section-head">
-      <h2 id="mitos-title">¿Mito o verdad?</h2>
-      <p>Las preguntas de la charla. Piensa tu respuesta y recién ahí toca para ver la verdad.</p>
-    </div>
-    <div class="myths">
-      <details class="myth">
-        <summary><span class="myth-q">Si me siento bien, mis medicinas están funcionando.</span><span class="myth-icon" aria-hidden="true"></span></summary>
-        <div class="myth-a"><span class="verdict verdict--mito">Mito</span><p>Sentirse bien no basta. Lo confirman los controles: la hemoglobina glicosilada, la presión y el peso. Y las medicinas nunca se dejan sin hablarlo con el médico.</p></div>
-      </details>
-      <details class="myth">
-        <summary><span class="myth-q">Caminar 10 a 15 minutos después de comer ayuda a bajar el azúcar.</span><span class="myth-icon" aria-hidden="true"></span></summary>
-        <div class="myth-a"><span class="verdict verdict--verdad">Verdad</span><p>Mientras caminas, los músculos usan el azúcar de la comida. Una vuelta corta después del almuerzo o la cena ya cuenta.</p></div>
-      </details>
-      <details class="myth">
-        <summary><span class="myth-q">El aceite de oliva no sirve para cocinar.</span><span class="myth-icon" aria-hidden="true"></span></summary>
-        <div class="myth-a"><span class="verdict verdict--mito">Mito</span><p>Sirve para saltear, hornear y cocinar en casa. Eso sí, también va medido: por cucharada, no por chorro.</p></div>
-      </details>
-      <details class="myth">
-        <summary><span class="myth-q">La diabetes se puede curar.</span><span class="myth-icon" aria-hidden="true"></span></summary>
-        <div class="myth-a"><span class="verdict verdict--casi">Todavía no</span><p>Hoy no tiene cura. Pero en algunas personas la diabetes tipo 2 puede entrar en remisión bajando bastante de peso y cambiando hábitos. Aun así, los controles siguen.</p></div>
-      </details>
-      <details class="myth">
-        <summary><span class="myth-q">Las personas con diabetes no pueden comer fruta.</span><span class="myth-icon" aria-hidden="true"></span></summary>
-        <div class="myth-a"><span class="verdict verdict--mito">Mito</span><p>Sí pueden, en porciones medidas. La fruta entera trae fibra, agua y vitaminas.</p></div>
-      </details>
-      <details class="myth">
-        <summary><span class="myth-q">Un jugo es igual de bueno que la fruta entera.</span><span class="myth-icon" aria-hidden="true"></span></summary>
-        <div class="myth-a"><span class="verdict verdict--mito">Mito</span><p>Al licuarla, la fruta pierde la fibra y el azúcar se concentra. Mejor entera, a mordiscos.</p></div>
-      </details>
+      <p class="status" id="status" role="status"><span class="pulse" aria-hidden="true"></span><span id="status-text">Sábado 26 de diciembre, 3:30 pm</span></p>
     </div>
   </section>
 
-  <section class="wrap" aria-labelledby="menu-title">
-    <div class="section-head">
-      <h2 id="menu-title">Qué vamos a comer y tomar</h2>
-      <p>Todo gratis, con poca sal, poco aceite y cero azúcar añadida. Spoiler: igual de rico.</p>
-    </div>
-    <div class="menu">
-      <div class="panel">
-        <h3>Bocaditos</h3>
-        <ul class="list">
-          <li><div><b>Anticuchos de corazón</b><span>Con papita sancochada y choclo</span></div></li>
-          <li><div><b>Mini causitas de pollo</b><span>Con palta</span></div></li>
-          <li><div><b>Mini sánguches de pollo</b><span>En pan integral, con lechuga y tomate</span></div></li>
-          <li><div><b>Huevos rellenos con palta</b><span>Sin mayonesa</span></div></li>
-          <li><div><b>Palitos de verdura</b><span>Con hummus de pallares</span></div></li>
-          <li><div><b>Brochetas de fruta</b><span>Fresa, piña, aguaymanto y melón</span></div></li>
-          <li><div><b>Fruta picada</b><span>Papaya, piña y mandarina</span></div></li>
-          <li><div><b>Mousse de maracuyá</b><span>Con yogur griego y stevia</span></div></li>
-          <li><div><b>Chocolate oscuro 70%</b><span>En trocitos</span></div></li>
-          <li><div><b>Bocadito sorpresa</b><span>Lo decide la cocina</span></div></li>
-        </ul>
+  <section class="section" aria-labelledby="agenda-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="agenda-title">La agenda de la tarde</h2>
+        <p>Tres horas y media, siete momentos y ni un minuto de sermón.</p>
       </div>
-      <div class="panel panel--drinks">
-        <h3>Bebidas</h3>
-        <ul class="list">
-          <li><div><b>Agua con pepino, hierbabuena y limón</b><span>Bien helada</span></div></li>
-          <li><div><b>Chicha morada sin azúcar</b><span>Con piña, canela y clavo</span></div></li>
-          <li><div><b>Infusión fría de hierba luisa</b><span>Refrescante</span></div></li>
-          <li><div><b>Agua de maracuyá</b><span>Endulzada con stevia</span></div></li>
-          <li><div><b>Agua fresca</b><span>Toda la tarde</span></div></li>
-        </ul>
-      </div>
-      <p class="menu-note">Esta tarde no hay gaseosas ni alcohol. Y no se van a extrañar.</p>
+
+      <ol class="agenda" id="agenda">
+        <li class="item tone-clay" data-start="15:30" data-end="16:00">
+          <p class="time">3:30 pm<span>hasta 4:00</span></p>
+          <div class="item-body">
+            <h3>Llegada y bienvenida</h3>
+            <p>Agua fresca y algo para picar mientras llegan todos. Te contamos por qué nos reunimos y te presentamos al equipo.</p>
+          </div>
+          <p class="who"><span class="dot" aria-hidden="true"></span>Organizadora</p>
+          <span class="now-badge">Ahora</span>
+        </li>
+        <li class="item tone-olive" data-start="16:00" data-end="16:50">
+          <p class="time">4:00 pm<span>hasta 4:50</span></p>
+          <div class="item-body">
+            <h3>Chequeo de salud</h3>
+            <p>Peso, presión arterial y glucosa, por turnos y en un espacio aparte. Te llevas una tarjeta con tus resultados. Mientras esperas, se conversa y se pica algo.</p>
+          </div>
+          <p class="who"><span class="dot" aria-hidden="true"></span>Enfermera</p>
+          <span class="now-badge">Ahora</span>
+        </li>
+        <li class="item tone-plum" data-start="16:50" data-end="17:00">
+          <p class="time">4:50 pm<span>hasta 5:00</span></p>
+          <div class="item-body">
+            <h3>Quiz en el celular</h3>
+            <p>Escaneas un QR y respondes unas preguntas rápidas sobre aceite, sal y azúcar. Sin puntajes públicos: nadie sabrá cuántas acertaste.</p>
+          </div>
+          <p class="who"><span class="dot" aria-hidden="true"></span>Organizadora</p>
+          <span class="now-badge">Ahora</span>
+        </li>
+        <li class="item tone-honey" data-start="17:00" data-end="17:40">
+          <p class="time">5:00 pm<span>hasta 5:40</span></p>
+          <div class="item-body">
+            <h3>Charla: el plato peruano que nos cuida</h3>
+            <p>Demostraciones que no se olvidan: el azúcar de una gaseosa, la jarra de aceite al lado de 3 cucharadas y la sal escondida. Y las respuestas del quiz.</p>
+          </div>
+          <p class="who"><span class="dot" aria-hidden="true"></span>Nutricionista</p>
+          <span class="now-badge">Ahora</span>
+        </li>
+        <li class="item tone-sage" data-start="17:40" data-end="18:25">
+          <p class="time">5:40 pm<span>hasta 6:25</span></p>
+          <div class="item-body">
+            <h3>Muévete con la fisioterapeuta</h3>
+            <p>Caminata suave, una rutina de 10 minutos con banda elástica para repetir en casa y un baile corto para cerrar.</p>
+          </div>
+          <p class="who"><span class="dot" aria-hidden="true"></span>Fisioterapeuta</p>
+          <span class="now-badge">Ahora</span>
+        </li>
+        <li class="item tone-honey" data-start="18:25" data-end="18:45">
+          <p class="time">6:25 pm<span>hasta 6:45</span></p>
+          <div class="item-body">
+            <h3>Lonche saludable</h3>
+            <p>Una pausa para comer rico, con poca sal y sin azúcar añadida. La prueba de que lo sano también se repite.</p>
+          </div>
+          <p class="who"><span class="dot" aria-hidden="true"></span>Todos</p>
+          <span class="now-badge">Ahora</span>
+        </li>
+        <li class="item tone-clay" data-start="18:45" data-end="19:00">
+          <p class="time">6:45 pm<span>hasta 7:00</span></p>
+          <div class="item-body">
+            <h3>Cierre y regalos</h3>
+            <p>Cada persona se lleva una cucharita medidora para el aceite y una banda elástica para seguir moviéndose en casa.</p>
+          </div>
+          <p class="who"><span class="dot" aria-hidden="true"></span>Todos</p>
+          <span class="now-badge">Ahora</span>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <section class="wrap" aria-labelledby="traer-title">
-    <div class="section-head">
-      <h2 id="traer-title">Qué traer</h2>
+  <section class="section" aria-labelledby="saber-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="saber-title">Bueno saber</h2>
+        <p>Cuatro cosas para llegar tranquilo.</p>
+      </div>
+      <ul class="notes">
+        <li>
+          <h3>Tus resultados son solo tuyos</h3>
+          <p>Nadie se pesa en público y los resultados no se comentan frente al grupo. Te los llevas anotados en tu tarjeta.</p>
+        </li>
+        <li>
+          <h3>No hace falta venir en ayunas</h3>
+          <p>La glucosa se mide al azar. Si tomas medicinas para el azúcar, sigue tu horario de siempre.</p>
+        </li>
+        <li>
+          <h3>Cada cuerpo a su ritmo</h3>
+          <p>Nadie hace un ejercicio que le duela. Si tienes una enfermedad del corazón o heridas en el pie, participas sentado.</p>
+        </li>
+        <li>
+          <h3>Si algo sale alto</h3>
+          <p>Si tu presión o tu glucosa salen muy altas, te recomendamos ver a tu médico esa misma semana.</p>
+        </li>
+      </ul>
     </div>
-    <div class="bring">
-      <div>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17.5c0-1.5 1-2.5 2.5-2.5H9l2-4 3 1.5 3.5 1c2 .6 3.5 2 3.5 4v1.5H3z"/><path d="M3 19.5h18"/></svg>
-        <strong>Ropa cómoda y zapatillas</strong><span>Hay una mochila esperándote</span>
-      </div>
-      <div>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
-        <strong>Gorra y bloqueador</strong><span>A las 4 el sol todavía pega</span>
-      </div>
-      <div>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5h6M10 2.5v3l-2 2.5v12a1.5 1.5 0 0 0 1.5 1.5h5a1.5 1.5 0 0 0 1.5-1.5V8l-2-2.5v-3"/><path d="M8 12.5h8"/></svg>
-        <strong>Tu botella de agua</strong><span>Para tomar toda la tarde</span>
-      </div>
-      <div>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-8-4.8-8-10.5a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 10.5-8 10.5z"/></svg>
-        <strong>Una duda para el QR</strong><span>La que nunca te atreviste a preguntar</span>
-      </div>
-    </div>
-    <p class="note">No hace falta venir en ayunas. Si tomas medicinas para el azúcar, sigue tu horario de siempre.</p>
-    <p class="note">La fisioterapeuta adapta cada ejercicio: nadie hace lo que le duela, y quien lo necesite participa sentado.</p>
   </section>
 
-  <section class="wrap" aria-labelledby="rsvp-title">
-    <div class="finale">
-      <div>
-        <h2 id="rsvp-title">Separa tu lugar</h2>
-        <p>Confirma por WhatsApp antes del 23 de diciembre y cuéntanos si tienes alguna alergia o algo que no puedas comer. Así la cocina te espera con algo rico para ti.</p>
+  <section class="section" aria-labelledby="mitos-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="mitos-title">¿Mito o verdad?</h2>
+        <p>Seis dudas que siempre salen. Piensa tu respuesta y recién ahí toca para ver la verdad.</p>
       </div>
-      <div class="dates">
-        <strong>Sábado 26 de diciembre</strong>
-        <p>4:00 a 7:00 pm en el Restaurante Hola Qué Tal. Entrada libre.</p>
+      <div class="myths">
+        <details class="myth">
+          <summary><span class="myth-q">Si me siento bien, mis medicinas están funcionando.</span><span class="myth-icon" aria-hidden="true"></span></summary>
+          <div class="myth-a"><span class="verdict verdict--mito">Mito</span><p>Sentirse bien no basta. Lo confirman los controles: la hemoglobina glicosilada, la presión y el peso. Y las medicinas nunca se dejan sin hablarlo con el médico.</p></div>
+        </details>
+        <details class="myth">
+          <summary><span class="myth-q">Caminar 10 a 15 minutos después de comer ayuda a bajar el azúcar.</span><span class="myth-icon" aria-hidden="true"></span></summary>
+          <div class="myth-a"><span class="verdict verdict--verdad">Verdad</span><p>Mientras caminas, los músculos usan el azúcar de la comida. Una vuelta corta después del almuerzo o la cena ya cuenta.</p></div>
+        </details>
+        <details class="myth">
+          <summary><span class="myth-q">El aceite de oliva no sirve para cocinar.</span><span class="myth-icon" aria-hidden="true"></span></summary>
+          <div class="myth-a"><span class="verdict verdict--mito">Mito</span><p>Sirve para saltear, hornear y cocinar en casa. Eso sí, también va medido: por cucharada, no por chorro.</p></div>
+        </details>
+        <details class="myth">
+          <summary><span class="myth-q">La diabetes se puede curar.</span><span class="myth-icon" aria-hidden="true"></span></summary>
+          <div class="myth-a"><span class="verdict verdict--casi">Todavía no</span><p>Hoy no tiene cura. Pero en algunas personas la diabetes tipo 2 puede entrar en remisión bajando bastante de peso y cambiando hábitos. Aun así, los controles siguen.</p></div>
+        </details>
+        <details class="myth">
+          <summary><span class="myth-q">Las personas con diabetes no pueden comer fruta.</span><span class="myth-icon" aria-hidden="true"></span></summary>
+          <div class="myth-a"><span class="verdict verdict--mito">Mito</span><p>Sí pueden, en porciones medidas. La fruta entera trae fibra, agua y vitaminas.</p></div>
+        </details>
+        <details class="myth">
+          <summary><span class="myth-q">Un jugo es igual de bueno que la fruta entera.</span><span class="myth-icon" aria-hidden="true"></span></summary>
+          <div class="myth-a"><span class="verdict verdict--mito">Mito</span><p>Al licuarla, la fruta pierde la fibra y el azúcar se concentra. Mejor entera, a mordiscos.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="rsvp-title">
+    <div class="wrap">
+      <div class="finale">
+        <div class="finale-copy">
+          <h2 id="rsvp-title">Separa tu lugar</h2>
+          <p>Confirma por WhatsApp antes del 23 de diciembre y cuéntanos si tienes alguna alergia o algo que no puedas comer. Así la cocina te espera con algo rico para ti.</p>
+        </div>
+        <div class="finale-card">
+          <p class="finale-date">Sábado 26 de diciembre</p>
+          <p>3:30 a 7:00 pm en el Restaurante Hola Qué Tal. Entrada libre.</p>
+        </div>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="wrap">Nos vemos el 26. Trae hambre y una duda.<br><a href="/">Herramientas para cuidarte: lector de etiquetas, IMC, plato y calorías</a></footer>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-mark">Nos vemos el 26.</p>
+    <div class="footer-row">
+      <p>Cocina, Sabor y Movimiento. Hecho con sazón, sin sermones.</p>
+      <nav class="footer-links" aria-label="Pie de página">
+        <a href="/#herramientas">Herramientas para cuidarte</a>
+        <a href="/">Inicio</a>
+      </nav>
+    </div>
+  </div>
+</footer>
 
-<script>
-(function () {
-  "use strict";
-
-  var EVENT = { y: 2026, m: 12, d: 26, start: 16 * 60, end: 19 * 60 };
-  var statusEl = document.getElementById("status");
-  var statusText = document.getElementById("status-text");
-  var items = Array.prototype.slice.call(document.querySelectorAll("#agenda .item"));
-
-  function toMinutes(hhmm) {
-    var p = hhmm.split(":");
-    return parseInt(p[0], 10) * 60 + parseInt(p[1], 10);
-  }
-
-  // Current date and time in Lima. Accepts ?now=2026-12-26T17:40 for testing.
-  function limaNow() {
-    var override = new URLSearchParams(window.location.search).get("now");
-    var m = override && /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(override);
-    if (m) {
-      return { y: +m[1], mo: +m[2], d: +m[3], mins: +m[4] * 60 + +m[5] };
-    }
-    var parts = {};
-    new Intl.DateTimeFormat("en-CA", {
-      timeZone: "America/Lima",
-      year: "numeric", month: "2-digit", day: "2-digit",
-      hour: "2-digit", minute: "2-digit", hourCycle: "h23"
-    }).formatToParts(new Date()).forEach(function (p) { parts[p.type] = p.value; });
-    return {
-      y: +parts.year, mo: +parts.month, d: +parts.day,
-      mins: (+parts.hour % 24) * 60 + +parts.minute
-    };
-  }
-
-  function dayDiff(now) {
-    var a = Date.UTC(now.y, now.mo - 1, now.d);
-    var b = Date.UTC(EVENT.y, EVENT.m - 1, EVENT.d);
-    return Math.round((b - a) / 86400000);
-  }
-
-  // Only touch the live region when the text changes, so screen readers
-  // do not repeat the same announcement every 30 seconds.
-  function setStatus(text, live) {
-    if (statusText.textContent !== text) statusText.textContent = text;
-    statusEl.classList.toggle("is-live", !!live);
-  }
-
-  function render() {
-    var now = limaNow();
-    var diff = dayDiff(now);
-
-    items.forEach(function (li) {
-      li.classList.remove("is-now", "is-past");
-      li.removeAttribute("aria-current");
-    });
-
-    if (diff > 1) {
-      setStatus("Faltan " + diff + " días", false);
-    } else if (diff === 1) {
-      setStatus("Es mañana, a las 4:00 pm", false);
-    } else if (diff === 0 && now.mins < EVENT.start) {
-      setStatus("Hoy a las 4:00 pm", false);
-    } else if (diff === 0 && now.mins < EVENT.end) {
-      var current = null;
-      items.forEach(function (li) {
-        var s = toMinutes(li.dataset.start);
-        var e = toMinutes(li.dataset.end);
-        if (now.mins >= e) li.classList.add("is-past");
-        else if (now.mins >= s) {
-          li.classList.add("is-now");
-          li.setAttribute("aria-current", "time");
-          current = li;
-        }
-      });
-      setStatus(current ? "En vivo: " + current.querySelector("h3").textContent : "En vivo", true);
-    } else if (diff === 0) {
-      setStatus("Gracias por venir", false);
-    } else {
-      setStatus("Gracias por venir", false);
-    }
-  }
-
-  render();
-  window.setInterval(render, 30000);
-
-  // Printed agendas show every answer; the screen keeps the ones the reader opened.
-  var myths = Array.prototype.slice.call(document.querySelectorAll(".myth"));
-  var openBeforePrint = [];
-  window.addEventListener("beforeprint", function () {
-    openBeforePrint = myths.map(function (d) { return d.open; });
-    myths.forEach(function (d) { d.open = true; });
-  });
-  window.addEventListener("afterprint", function () {
-    myths.forEach(function (d, i) { d.open = !!openBeforePrint[i]; });
-  });
-  // Phones pause timers in background tabs: refresh as soon as the page is visible again.
-  document.addEventListener("visibilitychange", function () {
-    if (document.visibilityState === "visible") render();
-  });
-})();
-</script>
 </body>
 </html>
