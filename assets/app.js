@@ -64,7 +64,7 @@
     var box = $("#event-status");
     var text = $("#event-status-text");
     if (!box || !text) return;
-    var EVENT = { y: 2026, m: 12, d: 26, start: 16 * 60, end: 19 * 60 };
+    var EVENT = { y: 2026, m: 12, d: 26, start: 15 * 60 + 30, end: 19 * 60, startLabel: "3:30 pm" };
 
     function limaNow() {
       var override = new URLSearchParams(window.location.search).get("now");
@@ -84,8 +84,8 @@
       var live = false;
       var label;
       if (diff > 1) label = "Faltan " + diff + " días";
-      else if (diff === 1) label = "Es mañana, a las 4:00 pm";
-      else if (diff === 0 && now.mins < EVENT.start) label = "Hoy a las 4:00 pm";
+      else if (diff === 1) label = "Es mañana, a las " + EVENT.startLabel;
+      else if (diff === 0 && now.mins < EVENT.start) label = "Hoy a las " + EVENT.startLabel;
       else if (diff === 0 && now.mins < EVENT.end) { label = "En vivo ahora"; live = true; }
       else label = "Gracias por venir";
       setText(text, label);
@@ -202,7 +202,7 @@
       if (octKey !== lastOctKey) {
         lastOctKey = octKey;
         if (!ready) {
-          octBox.innerHTML = '<div class="empty" style="margin:0;width:100%"><p>Copia los números de la etiqueta o prueba un ejemplo.</p></div>';
+          octBox.innerHTML = '<div class="empty"><p>Copia los números de la etiqueta o prueba un ejemplo.</p></div>';
         } else if (!oct.length) {
           octBox.innerHTML = '<div class="octagon-clear"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><span>Sin octógonos. Pasó el examen de la ley.</span></div>';
         } else {
@@ -244,9 +244,9 @@
       bar[1].style.width = pct(kC) + "%";
       bar[2].style.width = pct(kF) + "%";
       var legend = [
-        ["Proteína", eaten.protein, pct(kP), "var(--rocoto)"],
-        ["Carbohidratos", eaten.carbs, pct(kC), "var(--aji)"],
-        ["Grasa", eaten.fat, pct(kF), "var(--morado)"]
+        ["Proteína", eaten.protein, pct(kP), "var(--clay)"],
+        ["Carbohidratos", eaten.carbs, pct(kC), "var(--honey)"],
+        ["Grasa", eaten.fat, pct(kF), "var(--plum)"]
       ].map(function (r) {
         return '<li><i style="background:' + r[3] + '"></i>' + r[0] + " " + fmt1.format(r[1]) + " g · " + fmt0.format(r[2]) + "%</li>";
       }).join("");
@@ -284,19 +284,19 @@
 
   // Each class is [label, lower bound (inclusive unless lowerExclusive), color, pill bg, pill fg].
   var BMI_ADULT = [
-    { label: "Delgadez", from: 0, color: "#E3C47A", bg: "#FFF3D6", fg: "#6B4A00" },
-    { label: "Normal", from: 18.5, color: "#2E7A4C", bg: "#E6F2EA", fg: "#1C4D30" },
-    { label: "Sobrepeso", from: 25, color: "#EFAE12", bg: "#FFF3D6", fg: "#6B4A00" },
-    { label: "Obesidad grado 1", from: 30, color: "#E0705F", bg: "#FCE9E6", fg: "#8E1E17" },
-    { label: "Obesidad grado 2", from: 35, color: "#C8322A", bg: "#FCE9E6", fg: "#8E1E17" },
-    { label: "Obesidad grado 3", from: 40, color: "#8E1E17", bg: "#FCE9E6", fg: "#8E1E17" }
+    { label: "Delgadez", from: 0, color: "#DCC08A", bg: "#F4E8CF", fg: "#6B4A12" },
+    { label: "Normal", from: 18.5, color: "#4E5B3A", bg: "#E4E8DA", fg: "#3B4A2A" },
+    { label: "Sobrepeso", from: 25, color: "#C8963E", bg: "#F4E8CF", fg: "#6B4A12" },
+    { label: "Obesidad grado 1", from: 30, color: "#C27A5C", bg: "#F3DED4", fg: "#7A3520" },
+    { label: "Obesidad grado 2", from: 35, color: "#A34E2E", bg: "#F3DED4", fg: "#7A3520" },
+    { label: "Obesidad grado 3", from: 40, color: "#7A3520", bg: "#F3DED4", fg: "#7A3520" }
   ];
   // MINSA, persona adulta mayor (60+): ≤23 delgadez, >23 a <28 normal, ≥28 a <32 sobrepeso, ≥32 obesidad.
   var BMI_OLDER = [
-    { label: "Delgadez", from: 0, color: "#E3C47A", bg: "#FFF3D6", fg: "#6B4A00" },
-    { label: "Normal", from: 23, lowerExclusive: true, color: "#2E7A4C", bg: "#E6F2EA", fg: "#1C4D30" },
-    { label: "Sobrepeso", from: 28, color: "#EFAE12", bg: "#FFF3D6", fg: "#6B4A00" },
-    { label: "Obesidad", from: 32, color: "#C8322A", bg: "#FCE9E6", fg: "#8E1E17" }
+    { label: "Delgadez", from: 0, color: "#DCC08A", bg: "#F4E8CF", fg: "#6B4A12" },
+    { label: "Normal", from: 23, lowerExclusive: true, color: "#4E5B3A", bg: "#E4E8DA", fg: "#3B4A2A" },
+    { label: "Sobrepeso", from: 28, color: "#C8963E", bg: "#F4E8CF", fg: "#6B4A12" },
+    { label: "Obesidad", from: 32, color: "#A34E2E", bg: "#F3DED4", fg: "#7A3520" }
   ];
   var GAUGE_MIN = 14, GAUGE_MAX = 44;
 
