@@ -1,0 +1,101 @@
+/*
+ * Cocina, Sabor y Movimiento · live survey. Uses the tokens in base.css.
+ */
+
+/* Phone */
+.qz-page { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+.qz-main { flex: 1; width: 100%; max-width: 640px; margin-inline: auto; padding: var(--sp-6) var(--sp-5); }
+.qz-stage { display: grid; gap: var(--sp-5); }
+.qz-stage > .eyebrow { margin-bottom: calc(-1 * var(--sp-4)); }
+.qz-stage h1 { font-size: 32px; line-height: 38px; letter-spacing: -0.02em; text-wrap: balance; }
+.qz-lead { color: var(--ink-soft); font-size: 18px; line-height: 28px; }
+.qz-hint { min-height: 24px; color: var(--ink-soft); }
+.qz-options { display: grid; gap: var(--sp-3); }
+.qz-option {
+  min-height: 64px;
+  padding: var(--sp-4) var(--sp-5);
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--paper);
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.qz-option[aria-pressed="true"] { border-color: var(--olive-deep); background: var(--olive-deep); color: var(--bone); }
+.qz-option[aria-disabled="true"] { cursor: progress; }
+@media (hover: hover) { .qz-option:hover { border-color: var(--olive-deep); } }
+.qz-alert {
+  margin-bottom: var(--sp-5);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius-sm);
+  background: var(--clay-tint);
+  color: var(--clay-deep);
+  font-weight: 600;
+}
+.qz-note { padding: var(--sp-4) var(--sp-5); border-radius: var(--radius); background: var(--honey-tint); font-size: 18px; line-height: 28px; }
+.qz-foot { padding: var(--sp-4) var(--sp-5) var(--sp-5); color: var(--ink-soft); font-size: 14px; line-height: 20px; text-align: center; }
+
+/* Results, both screens */
+.qz-results { list-style: none; display: grid; gap: var(--sp-3); }
+.qz-result {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  min-height: 56px;
+  padding: var(--sp-3) var(--sp-4);
+  overflow: hidden;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  font-size: 18px;
+  line-height: 24px;
+}
+.qz-result.is-right { border-color: var(--olive); }
+.qz-bar { position: absolute; inset: 0 auto 0 0; background: var(--sand); }
+.is-right .qz-bar { background: #CDD6BB; }
+.qz-result-text { position: relative; display: flex; flex-wrap: wrap; column-gap: var(--sp-3); }
+.qz-result-text b { color: var(--olive-deep); font-weight: 600; }
+.qz-count { position: relative; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* Big screen: type scales with the projector */
+.qz-screen { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+.qs-main { flex: 1; display: grid; align-content: center; width: 100%; max-width: 1800px; margin-inline: auto; padding: clamp(24px, 4vw, 72px); }
+.qs-login { display: grid; gap: var(--sp-3); width: 100%; max-width: 440px; margin-inline: auto; margin-bottom: var(--sp-5); }
+.qs-login h1 { font-size: 32px; line-height: 38px; }
+.qs-login label { margin-top: var(--sp-3); font-weight: 600; }
+.qs-login input { min-height: 48px; padding: 0 var(--sp-4); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: #fff; }
+.qs-login .btn { margin-top: var(--sp-3); }
+.qs-stage h1 { font-size: clamp(32px, 4.2vw, 80px); line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
+.qs-stage--split { display: grid; grid-template-columns: minmax(0, 1fr) clamp(220px, 27vw, 480px); gap: clamp(24px, 5vw, 96px); align-items: center; }
+.qs-stage .eyebrow { margin-bottom: var(--sp-3); font-size: clamp(16px, 1.6vw, 30px); line-height: 1.4; }
+.qs-lead { max-width: 34ch; margin-top: var(--sp-5); color: var(--ink-soft); font-size: clamp(18px, 2vw, 38px); line-height: 1.4; }
+.qs-options { display: grid; gap: clamp(8px, 1vw, 20px); margin-top: clamp(20px, 2.4vw, 48px); padding: 0; list-style: none; }
+.qs-options li { padding: clamp(10px, 1vw, 20px) clamp(16px, 1.6vw, 32px); border: 2px solid var(--line-strong); border-radius: var(--radius); background: var(--paper); font-size: clamp(18px, 1.9vw, 36px); line-height: 1.3; font-weight: 600; }
+.qs-votes { margin-top: clamp(16px, 2vw, 36px); color: var(--olive-deep); font-size: clamp(18px, 2vw, 38px); line-height: 1.3; font-weight: 600; font-variant-numeric: tabular-nums; }
+.qs-join { text-align: center; }
+.qs-qr { overflow: hidden; border-radius: var(--radius-lg); background: #fff; }
+.qs-qr svg { width: 100%; height: auto; }
+.qs-url { margin-top: var(--sp-3); font-size: clamp(14px, 1.5vw, 28px); line-height: 1.3; font-weight: 600; overflow-wrap: anywhere; }
+.qs-stage .qz-results { gap: clamp(8px, 1vw, 20px); margin-top: clamp(20px, 2.4vw, 48px); }
+.qs-stage .qz-result { min-height: clamp(48px, 4.4vw, 84px); font-size: clamp(18px, 1.9vw, 36px); line-height: 1.3; }
+.qs-stage .qz-note { margin-top: clamp(16px, 2vw, 36px); font-size: clamp(18px, 1.8vw, 34px); line-height: 1.4; }
+.qs-controls { position: sticky; bottom: 0; background: var(--bone); display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--sp-3); padding: var(--sp-4) clamp(24px, 4vw, 72px); border-top: 1px solid var(--line); }
+.qs-controls .btn:first-child { margin-right: auto; }
+.qs-controls .btn[aria-disabled="true"] { cursor: progress; }
+@media (min-width: 1000px) {
+  /* Four options go two by two, so the question and the controls fit without scrolling. */
+  .qs-options:has(li:nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .qs-main { padding-block: clamp(20px, 3vh, 72px); }
+}
+@media (max-width: 760px) {
+  .qs-stage--split { grid-template-columns: minmax(0, 1fr); }
+  .qs-join { max-width: 280px; margin-inline: auto; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .qz-bar { transition: width .5s var(--ease); }
+}

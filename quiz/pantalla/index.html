@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pantalla del quiz · Cocina, Sabor y Movimiento</title>
+<meta name="description" content="Pantalla para proyectar y dirigir el quiz.">
+<meta name="theme-color" content="#F3EFE7">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/fraunces@5.3.2/opsz.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5.3.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5.3.1/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5.3.1/600.css">
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/quiz.css">
+<script src="/assets/vendor/qrcode-generator-1.4.4.js" defer></script>
+<script src="/assets/quiz-common.js" defer></script>
+<script src="/assets/quiz-host.js" defer></script>
+</head>
+<body class="qz-screen">
+
+<main class="qs-main">
+  <form class="panel qs-login" id="login">
+    <h1>Pantalla del quiz</h1>
+    <p>Escribe la clave de quien organiza para dirigir las preguntas.</p>
+    <label for="key">Clave</label>
+    <input id="key" type="password" autocomplete="current-password" required>
+    <button class="btn" type="submit">Entrar</button>
+  </form>
+  <p class="qz-alert" id="alert" role="alert" hidden></p>
+  <div id="stage" class="qs-stage" hidden></div>
+</main>
+
+<div class="qs-controls" id="controls" hidden>
+  <button class="btn btn--ghost" type="button" id="reset">Empezar de cero</button>
+  <button class="btn btn--ghost" type="button" id="back">Volver</button>
+  <button class="btn" type="button" id="next">Empezar</button>
+</div>
+
+</body>
+</html>
