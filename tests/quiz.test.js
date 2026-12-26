@@ -77,7 +77,9 @@ test("protects the controls", async () => {
   assert.equal((await go(6)).status, 400);
   assert.equal((await host({ action: "x" })).status, 400);
   process.env.QUIZ_HOST_KEY = "corta";
-  assert.equal((await host({ action: "status" }, "corta")).status, 503);
+  assert.equal((await host({ action: "status" }, "corta")).error, "host_key_too_short");
+  delete process.env.QUIZ_HOST_KEY;
+  assert.equal((await host({ action: "status" }, "")).error, "host_key_not_configured");
   process.env.QUIZ_HOST_KEY = KEY;
 });
 
@@ -86,6 +88,13 @@ test("reports missing storage and wrong methods", async () => {
   const url = process.env.KV_REST_API_URL;
   delete process.env.KV_REST_API_URL;
   assert.equal((await send("state")).error, "storage_not_configured");
+  const token = process.env.KV_REST_API_TOKEN;
+  delete process.env.KV_REST_API_TOKEN;
+  Object.assign(process.env, { STORAGE_KV_REST_API_URL: url, STORAGE_KV_REST_API_TOKEN: token });
+  assert.equal((await send("state")).status, 200);
+  delete process.env.STORAGE_KV_REST_API_URL;
+  delete process.env.STORAGE_KV_REST_API_TOKEN;
+  process.env.KV_REST_API_TOKEN = token;
   process.env.KV_REST_API_URL = "http://127.0.0.1:1";
   const down = await send("state");
   assert.equal(down.status, 502);

@@ -21,9 +21,21 @@ class HttpError extends Error {
   }
 }
 
+/* Vercel may add a custom prefix to the names, such as STORAGE_KV_REST_API_URL. */
+function credentials() {
+  for (const [urlName, tokenName] of [["KV_REST_API_URL", "KV_REST_API_TOKEN"], ["UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN"]]) {
+    for (const name of Object.keys(process.env).sort()) {
+      if (name !== urlName && !name.endsWith("_" + urlName)) continue;
+      const url = process.env[name];
+      const token = process.env[name.slice(0, -urlName.length) + tokenName];
+      if (url && token) return { url, token };
+    }
+  }
+  return {};
+}
+
 async function redis(commands) {
-  const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+  const { url, token } = credentials();
   if (!url || !token) throw new HttpError(503, "storage_not_configured");
 
   const response = await fetch(url.replace(/\/+$/, "") + "/pipeline", {
@@ -85,7 +97,8 @@ async function describe(state) {
 
 function checkHostKey(req) {
   const expected = process.env.QUIZ_HOST_KEY || "";
-  if (expected.length < MIN_KEY_LENGTH) throw new HttpError(503, "host_key_not_configured");
+  if (!expected) throw new HttpError(503, "host_key_not_configured");
+  if (expected.length < MIN_KEY_LENGTH) throw new HttpError(503, "host_key_too_short");
   const given = String(req.headers["x-quiz-key"] || "");
   // The browser sends the key URI-encoded, because headers cannot carry ñ or accents.
   let decoded = "";

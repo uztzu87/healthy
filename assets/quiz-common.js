@@ -6,7 +6,8 @@ window.Quiz = (function () {
 
   var MESSAGES = {
     storage_not_configured: "El quiz aún no está configurado: falta conectar la base de datos.",
-    host_key_not_configured: "El quiz aún no está configurado: falta la clave, de 8 caracteres o más.",
+    host_key_not_configured: "El quiz aún no está configurado: falta la clave en Vercel.",
+    host_key_too_short: "La clave guardada en Vercel es muy corta: necesita 8 caracteres o más.",
     wrong_key: "Esa clave no es correcta.",
     too_many_votes: "Esta pregunta ya recibió el máximo de respuestas."
   };
